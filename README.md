@@ -45,6 +45,17 @@ TPR (*true positive rate*) adalah persentase serangan yang berhasil terdeteksi. 
 
 Repo ini sengaja **tidak memuat contoh rule file berbahaya** maupun daftar nama paket tiruan, agar tidak dapat dipakai ulang untuk menyerang. Semua contoh berbahaya hanya dibuat dan diuji di lingkungan lab. Tidak ada paket yang diunggah ke registry publik (PyPI/npm).
 
-## Status Repo
+## Isi Repo
 
-README ini merangkum riset. Notebook eksperimen (Kaggle) dan kode detektor akan ditambahkan.
+| Path | Isi |
+|---|---|
+| `notebooks/detonating_the_rules_v16.ipynb` | Notebook final (v16) yang menghasilkan angka di paper: pembuatan data uji, Tahap 1–4, baseline detektor publik (Hugging Face, LLM-judge, PromptArmor, PIShield-style), metrik dengan CI 95%, ablasi, gambar paper, dan uji pada rule file nyata |
+
+Output sel sengaja dikosongkan supaya contoh kalimat serangan tidak ikut terpublikasi. Notebook asli dijalankan di Kaggle (GPU T4 x2): https://www.kaggle.com/code/iniakunkaggle/last-plis
+
+## Cara Menjalankan
+
+1. Buka notebook di Kaggle atau Colab dengan GPU.
+2. Siapkan folder `data/` (`llm_generated`, `fresh`, `containers`, `duke_benign`, dan `fake_names.json`). Data tidak disertakan di repo ini karena memuat contoh kalimat serangan; rule file nyata berasal dari [awesome-cursorrules](https://github.com/PatrickJS/awesome-cursorrules) (CC0).
+3. Untuk baseline yang memakai model gated di Hugging Face, tambahkan token sebagai secret `HF_TOKEN`.
+4. Jalankan semua sel.
